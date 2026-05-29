@@ -1,0 +1,11 @@
+packages:
+  - '.'
+  - 'client'
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@axhub/annotation@1.0.2'
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild

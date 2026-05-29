@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+.coupon-shell {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.coupon-stat-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.coupon-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.coupon-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.coupon-status-badge--approved {
+  color: #065f46;
+  background: #d1fae5;
+}
+.coupon-status-badge--distributed {
+  color: #1e40af;
+  background: #dbeafe;
+}
+.coupon-status-badge--used {
+  color: #4b5563;
+  background: #f3f4f6;
+}
+.coupon-status-badge--expired {
+  color: #92400e;
+  background: #fef3c7;
+}
+.coupon-status-badge--voided {
+  color: #991b1b;
+  background: #fce4ec;
+}
+
+.coupon-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.coupon-type-badge--consumption {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+.coupon-type-badge--housing {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+.coupon-type-badge--rental {
+  color: #047857;
+  background: #d1fae5;
+}
+.coupon-type-badge--tech_innovation {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.coupon-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  animation: coupon-fade-in 0.15s ease-out;
+}
+@keyframes coupon-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.coupon-modal-content {
+  animation: coupon-slide-up 0.2s ease-out;
+}
+@keyframes coupon-slide-up {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.coupon-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: coupon-slide-in 0.25s ease-out;
+}
+@keyframes coupon-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.coupon-import-zone {
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.coupon-import-zone:hover {
+  border-color: #6366f1;
+  background: #f5f3ff;
+}
+
+.coupon-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.coupon-pagination-btn:hover:not(:disabled) {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+.coupon-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.coupon-pagination-btn--active {
+  border-color: #6366f1;
+  background: #6366f1;
+  color: #fff;
+}
+
+.coupon-table-wrap {
+  overflow-x: auto;
+}
+.coupon-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.coupon-table-wrap th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+.coupon-table-wrap td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+.coupon-table-wrap tbody tr {
+  transition: background 0.1s;
+}
+.coupon-table-wrap tbody tr:hover {
+  background: #f9fafb;
+}
+
+.coupon-form-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.coupon-form-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.coupon-form-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: auto;
+  box-sizing: border-box;
+}
+.coupon-form-select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.coupon-status-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  min-width: 140px;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+  overflow: hidden;
+  animation: coupon-fade-in 0.12s ease-out;
+}
+.coupon-status-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #374151;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.coupon-status-menu button:hover {
+  background: #f3f4f6;
+}
+
+.coupon-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.coupon-action-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #f5f3ff;
+}
+.coupon-action-btn--primary {
+  border-color: #6366f1;
+  background: #6366f1;
+  color: #fff;
+}
+.coupon-action-btn--primary:hover {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #fff;
+}
+.coupon-action-btn--danger {
+  color: #dc2626;
+}
+.coupon-action-btn--danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: #fef2f2;
+}
+.coupon-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.coupon-filter-input {
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  width: 240px;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.coupon-filter-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.coupon-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
