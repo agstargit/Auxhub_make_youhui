@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+.settlement-shell {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.settlement-summary-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.settlement-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.settlement-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: settlement-slide-in 0.25s ease-out;
+}
+@keyframes settlement-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.settlement-table-wrap {
+  overflow-x: auto;
+}
+.settlement-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.settlement-table-wrap th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+.settlement-table-wrap td {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+.settlement-table-wrap tbody tr {
+  transition: background 0.1s;
+}
+.settlement-table-wrap tbody tr:hover {
+  background: #f9fafb;
+}
+.settlement-table-wrap tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.settlement-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.settlement-btn:hover {
+  border-color: #7c3aed;
+  color: #7c3aed;
+  background: #f5f3ff;
+}
+.settlement-btn--primary {
+  border-color: #7c3aed;
+  background: #7c3aed;
+  color: #fff;
+}
+.settlement-btn--primary:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #fff;
+}
+
+.settlement-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.settlement-pagination-btn:hover:not(:disabled) {
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+.settlement-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.settlement-pagination-btn--active {
+  border-color: #7c3aed;
+  background: #7c3aed;
+  color: #fff;
+}

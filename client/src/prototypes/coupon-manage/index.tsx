@@ -370,7 +370,7 @@ function ImportModal({
   );
 }
 
-function CouponManageShell() {
+function CouponManageShell({ hideHeader }: { hideHeader?: boolean }) {
   const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
   const [filterStatus, setFilterStatus] = useState<CouponStatus | ''>('');
   const [filterType, setFilterType] = useState<CouponType | ''>('');
@@ -515,37 +515,42 @@ function CouponManageShell() {
 
       {showImport && <ImportModal onImport={handleImport} onClose={() => setShowImport(false)} />}
 
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-              <DollarSign size={18} className="text-white" />
+      {!hideHeader && (
+        <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+                <DollarSign size={18} className="text-white" />
+              </div>
+              <div>
+                <h1 className="text-lg font-bold text-gray-900">人才优惠券管理</h1>
+                <p className="text-xs text-gray-400">人才补贴系统 / 优惠券管理</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-lg font-bold text-gray-900">人才优惠券管理</h1>
-              <p className="text-xs text-gray-400">人才补贴系统 / 优惠券管理</p>
+            <div className="flex items-center gap-2 text-sm text-gray-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
+              系统运行中
             </div>
           </div>
-          <div className="flex items-center gap-2 text-sm text-gray-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-            系统运行中
-          </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
         {/* Stats Cards */}
         <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { label: '优惠券总数', value: stats.total, color: 'text-gray-900', bg: 'bg-white' },
-            { label: '已审核', value: stats.approved, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-            { label: '已发放', value: stats.distributed, color: 'text-blue-600', bg: 'bg-blue-50' },
-            { label: '已使用', value: stats.used, color: 'text-gray-600', bg: 'bg-gray-50' },
-            { label: '已过期', value: stats.expired, color: 'text-amber-600', bg: 'bg-amber-50' },
-            { label: '已作废', value: stats.voided, color: 'text-red-600', bg: 'bg-red-50' },
+            { label: '优惠券总数', value: stats.total, color: 'text-gray-900', bg: 'bg-white', filter: '' as CouponStatus | '', ring: 'ring-gray-400' },
+            { label: '已审核', value: stats.approved, color: 'text-emerald-600', bg: 'bg-emerald-50', filter: 'approved' as CouponStatus, ring: 'ring-emerald-400' },
+            { label: '已发放', value: stats.distributed, color: 'text-blue-600', bg: 'bg-blue-50', filter: 'distributed' as CouponStatus, ring: 'ring-blue-400' },
+            { label: '已使用', value: stats.used, color: 'text-gray-600', bg: 'bg-gray-50', filter: 'used' as CouponStatus, ring: 'ring-gray-400' },
+            { label: '已过期', value: stats.expired, color: 'text-amber-600', bg: 'bg-amber-50', filter: 'expired' as CouponStatus, ring: 'ring-amber-400' },
+            { label: '已作废', value: stats.voided, color: 'text-red-600', bg: 'bg-red-50', filter: 'voided' as CouponStatus, ring: 'ring-red-400' },
           ].map((stat) => (
-            <div key={stat.label} className={`coupon-stat-card rounded-xl p-4 ${stat.bg} border border-gray-100`}>
+            <div
+              key={stat.label}
+              className={`coupon-stat-card rounded-xl p-4 ${stat.bg} cursor-pointer transition-shadow hover:shadow-md ${filterStatus === stat.filter ? `ring-2 ${stat.ring}` : 'border border-gray-100'}`}
+              onClick={() => { setFilterStatus(stat.filter); setFilterType(''); resetPage(); }}
+            >
               <p className="text-xs font-medium text-gray-400 mb-1">{stat.label}</p>
               <p className={`coupon-stat-value ${stat.color}`}>{stat.value}</p>
             </div>

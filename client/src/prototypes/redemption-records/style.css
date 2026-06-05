@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+.redemption-shell {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.redemption-stat-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.redemption-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.redemption-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.redemption-type-badge--offline {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+.redemption-type-badge--batch {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+.redemption-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.redemption-status-badge--completed {
+  color: #065f46;
+  background: #d1fae5;
+}
+.redemption-status-badge--pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+.redemption-status-badge--failed {
+  color: #991b1b;
+  background: #fce4ec;
+}
+
+.redemption-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: redemption-slide-in 0.25s ease-out;
+}
+@keyframes redemption-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.redemption-table-wrap {
+  overflow-x: auto;
+}
+.redemption-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.redemption-table-wrap th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+.redemption-table-wrap td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+.redemption-table-wrap tbody tr {
+  transition: background 0.1s;
+}
+.redemption-table-wrap tbody tr:hover {
+  background: #f9fafb;
+}
+
+.redemption-form-select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: auto;
+  box-sizing: border-box;
+}
+.redemption-form-select:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5,150,105,0.12);
+}
+
+.redemption-filter-input {
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  width: 200px;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.redemption-filter-input:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5,150,105,0.12);
+}
+.redemption-filter-input--date {
+  width: 150px;
+  padding-left: 36px;
+}
+
+.redemption-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.redemption-action-btn:hover {
+  border-color: #059669;
+  color: #059669;
+  background: #ecfdf5;
+}
+.redemption-action-btn--primary {
+  border-color: #059669;
+  background: #059669;
+  color: #fff;
+}
+.redemption-action-btn--primary:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #fff;
+}
+.redemption-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.redemption-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.redemption-pagination-btn:hover:not(:disabled) {
+  border-color: #059669;
+  color: #059669;
+}
+.redemption-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.redemption-pagination-btn--active {
+  border-color: #059669;
+  background: #059669;
+  color: #fff;
+}
+
+.redemption-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}

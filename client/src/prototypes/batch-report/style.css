@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+.batch-report-shell {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.batch-report-summary-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.batch-report-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.batch-report-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: batch-report-slide-in 0.25s ease-out;
+}
+@keyframes batch-report-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.batch-report-table-wrap {
+  overflow-x: auto;
+}
+.batch-report-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.batch-report-table-wrap th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+.batch-report-table-wrap td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+.batch-report-table-wrap tbody tr {
+  transition: background 0.1s;
+}
+.batch-report-table-wrap tbody tr:hover {
+  background: #f9fafb;
+}
+
+.batch-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.batch-report-btn:hover {
+  border-color: #059669;
+  color: #059669;
+  background: #ecfdf5;
+}
+.batch-report-btn--primary {
+  border-color: #059669;
+  background: #059669;
+  color: #fff;
+}
+.batch-report-btn--primary:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #fff;
+}
+
+.batch-report-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.batch-report-pagination-btn:hover:not(:disabled) {
+  border-color: #059669;
+  color: #059669;
+}
+.batch-report-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.batch-report-pagination-btn--active {
+  border-color: #059669;
+  background: #059669;
+  color: #fff;
+}
+
+.batch-report-date-input {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.batch-report-date-input:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5,150,105,0.12);
+}

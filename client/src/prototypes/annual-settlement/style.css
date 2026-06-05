@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+.annual-shell {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.annual-summary-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.annual-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.annual-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: annual-slide-in 0.25s ease-out;
+}
+@keyframes annual-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.annual-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.annual-btn:hover {
+  border-color: #0891b2;
+  color: #0891b2;
+  background: #ecfeff;
+}
+.annual-btn--primary {
+  border-color: #0891b2;
+  background: #0891b2;
+  color: #fff;
+}
+.annual-btn--primary:hover {
+  background: #0e7490;
+  border-color: #0e7490;
+  color: #fff;
+}
+
+.annual-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.annual-pagination-btn:hover:not(:disabled) {
+  border-color: #0891b2;
+  color: #0891b2;
+}
+.annual-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.annual-pagination-btn--active {
+  border-color: #0891b2;
+  background: #0891b2;
+  color: #fff;
+}

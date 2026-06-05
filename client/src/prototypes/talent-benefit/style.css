@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+.benefit-shell {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.benefit-stat-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.benefit-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.benefit-tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.benefit-tab-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  text-align: center;
+}
+.benefit-tab-btn:hover {
+  color: #374151;
+  background: #f9fafb;
+}
+.benefit-tab-btn--active {
+  color: #6366f1;
+  background: #f5f3ff;
+}
+.benefit-tab-btn--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: #6366f1;
+  border-radius: 1px 1px 0 0;
+}
+
+.benefit-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.benefit-status-badge--success {
+  color: #065f46;
+  background: #d1fae5;
+}
+.benefit-status-badge--failed {
+  color: #991b1b;
+  background: #fce4ec;
+}
+.benefit-status-badge--running {
+  color: #1e40af;
+  background: #dbeafe;
+}
+.benefit-status-badge--pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+.benefit-status-badge--resolved {
+  color: #065f46;
+  background: #d1fae5;
+}
+.benefit-status-badge--ignored {
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+.benefit-error-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.benefit-error-type-badge--name_mismatch {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+.benefit-error-type-badge--id_format {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+.benefit-error-type-badge--talent_level_invalid {
+  color: #b45309;
+  background: #fef3c7;
+}
+.benefit-error-type-badge--duplicate {
+  color: #be185d;
+  background: #fce7f3;
+}
+.benefit-error-type-badge--other {
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+.benefit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  animation: benefit-fade-in 0.15s ease-out;
+}
+@keyframes benefit-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.benefit-modal-content {
+  animation: benefit-slide-up 0.2s ease-out;
+}
+@keyframes benefit-slide-up {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.benefit-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: benefit-slide-in 0.25s ease-out;
+}
+@keyframes benefit-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.benefit-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.benefit-pagination-btn:hover:not(:disabled) {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+.benefit-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.benefit-pagination-btn--active {
+  border-color: #6366f1;
+  background: #6366f1;
+  color: #fff;
+}
+
+.benefit-table-wrap {
+  overflow-x: auto;
+}
+.benefit-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.benefit-table-wrap th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+.benefit-table-wrap td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+.benefit-table-wrap tbody tr {
+  transition: background 0.1s;
+}
+.benefit-table-wrap tbody tr:hover {
+  background: #f9fafb;
+}
+
+.benefit-form-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.benefit-form-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.benefit-form-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: auto;
+  box-sizing: border-box;
+}
+.benefit-form-select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.benefit-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.benefit-action-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #f5f3ff;
+}
+.benefit-action-btn--primary {
+  border-color: #6366f1;
+  background: #6366f1;
+  color: #fff;
+}
+.benefit-action-btn--primary:hover {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #fff;
+}
+.benefit-action-btn--danger {
+  color: #dc2626;
+}
+.benefit-action-btn--danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: #fef2f2;
+}
+.benefit-action-btn--success {
+  color: #059669;
+}
+.benefit-action-btn--success:hover {
+  border-color: #059669;
+  color: #059669;
+  background: #ecfdf5;
+}
+.benefit-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.benefit-filter-input {
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  width: 240px;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.benefit-filter-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.benefit-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.benefit-config-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  transition: box-shadow 0.15s;
+}
+.benefit-config-card:hover {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
